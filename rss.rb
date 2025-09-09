@@ -14,6 +14,7 @@ class Rss
     videos = []
     doc.elements.each('feed/entry') do |entry|
       videos << {
+        id: entry.elements['yt:videoId'].text,
         title: entry.elements['title'].text,
         link: entry.elements['link'].attributes['href'],
         published_at: DateTime.parse(entry.elements['published'].text)
